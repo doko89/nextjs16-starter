@@ -4,10 +4,14 @@ import {
   timestamp,
   primaryKey,
   integer,
-  boolean
+  boolean,
+  pgEnum
 } from "drizzle-orm/pg-core";
 import { createId } from "@paralleldrive/cuid2";
 import type { AdapterUser } from "next-auth/adapters"
+
+// Define role enum
+export const userRoleEnum = pgEnum("user_role", ["user", "admin"]);
 
 export const users = pgTable("users", {
   id: text("id").$defaultFn(() => createId()).primaryKey(),
@@ -16,6 +20,7 @@ export const users = pgTable("users", {
   emailVerified: boolean("email_verified").default(false).notNull(),
   image: text("image"),
   password: text("password"), // For local authentication
+  role: userRoleEnum("role").default("user").notNull(), // User role field
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

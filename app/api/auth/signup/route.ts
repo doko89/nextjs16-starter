@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
       email,
       password: hashedPassword,
       emailVerified: false, // You might want to implement email verification
+      role: "user", // Default role for new users
     }).returning();
 
     return NextResponse.json(

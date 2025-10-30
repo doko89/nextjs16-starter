@@ -38,11 +38,14 @@ export function SignInForm() {
         email,
         password,
         callbackUrl,
-        redirect: true,
+        redirect: false,
       });
 
       if (result?.error) {
         setError("Invalid email or password");
+      } else {
+        router.push(callbackUrl);
+        router.refresh();
       }
     } catch (error) {
       console.error("Sign in error:", error);

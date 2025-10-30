@@ -74,13 +74,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       if (token.sub && session.user) {
         session.user.id = token.sub;
+        session.user.role = token.role as "user" | "admin";
       }
       return session;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       if (user) {
         token.sub = user.id;
+        token.role = user.role || "user";
       }
+
+      // Update role when session is updated
+      if (trigger === "update" && session?.user?.role) {
+        token.role = session.user.role;
+      }
+
       return token;
     },
   },
