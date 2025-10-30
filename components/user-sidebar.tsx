@@ -41,69 +41,69 @@ export function UserSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) 
     },
     {
       title: "Profile",
-      url: "/dashboard/profile",
+      url: "/profile",
       icon: User,
     },
     {
       title: "Documents",
-      url: "/dashboard/documents",
+      url: "/documents",
       icon: FileText,
       items: [
         {
           title: "My Files",
-          url: "/dashboard/documents/files",
+          url: "/documents/files",
         },
         {
           title: "Shared",
-          url: "/dashboard/documents/shared",
+          url: "/documents/shared",
         },
         {
           title: "Trash",
-          url: "/dashboard/documents/trash",
+          url: "/documents/trash",
         },
       ],
     },
     {
       title: "Billing",
-      url: "/dashboard/billing",
+      url: "/billing",
       icon: CreditCard,
       items: [
         {
           title: "Plans",
-          url: "/dashboard/billing/plans",
+          url: "/billing/plans",
         },
         {
           title: "Payment Methods",
-          url: "/dashboard/billing/payment-methods",
+          url: "/billing/payment-methods",
         },
         {
           title: "Invoices",
-          url: "/dashboard/billing/invoices",
+          url: "/billing/invoices",
         },
       ],
     },
     {
       title: "Settings",
-      url: "/dashboard/settings",
+      url: "/settings",
       icon: Settings,
       items: [
         {
           title: "Account",
-          url: "/dashboard/settings/account",
+          url: "/settings/account",
         },
         {
           title: "Preferences",
-          url: "/dashboard/settings/preferences",
+          url: "/settings/preferences",
         },
         {
           title: "Security",
-          url: "/dashboard/settings/security",
+          url: "/settings/security",
         },
       ],
     },
     {
       title: "Help & Support",
-      url: "/dashboard/help",
+      url: "/help",
       icon: HelpCircle,
     },
   ]

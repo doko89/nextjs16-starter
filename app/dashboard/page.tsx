@@ -60,8 +60,8 @@ export default async function Page() {
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <Link href="/dashboard/profile">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <Link href="/profile">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Profile</CardTitle>
@@ -76,7 +76,7 @@ export default async function Page() {
               </Card>
             </Link>
 
-            <Link href="/dashboard/documents">
+            <Link href="/documents">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Documents</CardTitle>
@@ -91,7 +91,7 @@ export default async function Page() {
               </Card>
             </Link>
 
-            <Link href="/dashboard/billing">
+            <Link href="/billing">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Billing</CardTitle>
@@ -106,7 +106,7 @@ export default async function Page() {
               </Card>
             </Link>
 
-            <Link href="/dashboard/settings">
+            <Link href="/settings">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Settings</CardTitle>
