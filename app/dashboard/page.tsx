@@ -1,8 +1,25 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { UserButton } from "@/components/auth/user-button";
+import { UserSidebar } from "@/components/user-sidebar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { User, FileText, CreditCard, Settings, Activity } from "lucide-react";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+import Link from "next/link";
 
-export default async function DashboardPage() {
+export default async function Page() {
   const session = await auth();
 
   if (!session) {
@@ -10,60 +27,122 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="container mx-auto py-8">
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-muted-foreground">
-            Welcome back, {session.user?.name || session.user?.email}
-          </p>
-        </div>
-        <UserButton />
-      </div>
+    <SidebarProvider>
+      <UserSidebar />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+          <div className="flex items-center gap-2 px-4">
+            <SidebarTrigger className="-ml-1" />
+            <Separator
+              orientation="vertical"
+              className="mr-2 data-[orientation=vertical]:h-4"
+            />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem className="hidden md:block">
+                  <BreadcrumbLink href="/dashboard">Dashboard</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="hidden md:block" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Home</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </header>
+        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-2xl font-bold">Welcome back, {session.user?.name || session.user?.email}</h1>
+              <p className="text-muted-foreground">
+                Here's what's happening with your account today.
+              </p>
+            </div>
+          </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-lg border p-6">
-          <h3 className="text-lg font-semibold mb-2">Profile</h3>
-          <div className="space-y-2 text-sm text-muted-foreground">
-            <p><strong>Name:</strong> {session.user?.name || "Not provided"}</p>
-            <p><strong>Email:</strong> {session.user?.email}</p>
-            <p><strong>User ID:</strong> {session.user?.id}</p>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <Link href="/dashboard/profile">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Profile</CardTitle>
+                  <User className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">Complete</div>
+                  <p className="text-xs text-muted-foreground">
+                    Manage your personal information
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/dashboard/documents">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Documents</CardTitle>
+                  <FileText className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">12</div>
+                  <p className="text-xs text-muted-foreground">
+                    Active files and folders
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/dashboard/billing">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Billing</CardTitle>
+                  <CreditCard className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">$0.00</div>
+                  <p className="text-xs text-muted-foreground">
+                    Current balance due
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/dashboard/settings">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Settings</CardTitle>
+                  <Settings className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">5</div>
+                  <p className="text-xs text-muted-foreground">
+                    Configured preferences
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
+          <div className="mt-8">
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+                <CardDescription>
+                  Your latest account activity and updates
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-center py-8 text-muted-foreground">
+                  <div className="text-center">
+                    <Activity className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+                    <p>Activity tracking coming soon...</p>
+                    <p className="text-sm mt-2">We'll show your recent login history and important events here.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
-
-        <div className="rounded-lg border p-6">
-          <h3 className="text-lg font-semibold mb-2">Statistics</h3>
-          <div className="space-y-2 text-sm text-muted-foreground">
-            <p>Account created: Recently</p>
-            <p>Last login: Just now</p>
-            <p>Status: Active</p>
-          </div>
-        </div>
-
-        <div className="rounded-lg border p-6">
-          <h3 className="text-lg font-semibold mb-2">Quick Actions</h3>
-          <div className="space-y-2">
-            <button className="w-full text-left text-sm hover:underline">
-              Edit Profile
-            </button>
-            <button className="w-full text-left text-sm hover:underline">
-              Settings
-            </button>
-            <button className="w-full text-left text-sm hover:underline">
-              Help & Support
-            </button>
-          </div>
-        </div>
-
-        <div className="rounded-lg border p-6">
-          <h3 className="text-lg font-semibold mb-2">Security</h3>
-          <div className="space-y-2 text-sm text-muted-foreground">
-            <p>2FA: Not enabled</p>
-            <p>Login methods: OAuth</p>
-            <p>Last password change: N/A</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+      </SidebarInset>
+    </SidebarProvider>
+  )
 }
